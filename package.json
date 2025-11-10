@@ -1,0 +1,67 @@
+{
+  "name": "dont-shift",
+  "version": "1.0.0",
+  "description": "A minimalist productivity companion with Pomodoro timer and task list",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:electron\"",
+    "dev:renderer": "vite --port 5173",
+    "dev:electron": "wait-on http://localhost:5173 && npm run build:electron && cross-env NODE_ENV=development electron .",
+    "build": "npm run build:renderer && npm run build:electron",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json",
+    "start": "npm run build && electron .",
+    "package": "npm run build && electron-builder"
+  },
+  "keywords": [
+    "productivity",
+    "pomodoro",
+    "tasks",
+    "focus"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.42",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^39.1.1",
+    "electron-builder": "^24.9.1",
+    "typescript": "^5.3.3",
+    "vite": "^7.2.2",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "lucide-react": "^0.294.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "build": {
+    "appId": "com.dontshift.app",
+    "productName": "Don't Shift",
+    "icon": "assets/applogo.png",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/applogo.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/applogo.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/applogo.png"
+    }
+  }
+}
